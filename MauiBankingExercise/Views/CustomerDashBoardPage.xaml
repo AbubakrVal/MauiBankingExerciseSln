@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MauiBankingExercise.ViewModels"
+             xmlns:models="clr-namespace:MauiBankingExercise.Models"
+             x:Class="MauiBankingExercise.Views.CustomerDashBoardPage"
+             x:DataType="vm:CustomerDashBoardViewModel"
+             Title="CustomerDashBoardPage">
+
+    <CollectionView ItemsSource="{Binding Accounts}"
+                   SelectedItem="Single"
+                   SelectionChanged="OnAccountSelected">
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="models:Account">
+                <StackLayout Padding="10">
+                    <Label Text="Current Account"/>
+                    <Label Text="{Binding AccountNumber}"/>
+                    <Label Text="{Binding AccountBalance}"/>
+                    <Label Text="{Binding AccountTypeId}"/>
+                </StackLayout>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
+</ContentPage>
